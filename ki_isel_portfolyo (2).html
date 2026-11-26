@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mert ÇİN | Kişisel Portfolyo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#030712',
+                        midnightNavy: '#050b1a',
+                        cardBg: '#0f172a',
+                        lightCard: '#ffffff',
+                        lightBg: '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.5);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.8);
+        }
+        /* Balanced, Refined Neon Typography Glows in Dark Mode */
+        .dark .neon-title {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.45), 0 0 22px rgba(14, 165, 233, 0.25);
+        }
+        .dark .neon-accent {
+            color: #38bdf8;
+            text-shadow: 0 0 12px rgba(56, 189, 248, 0.55), 0 0 24px rgba(14, 165, 233, 0.35);
+        }
+        .dark .neon-subtle {
+            color: #f8fafc;
+            font-weight: 500;
+            text-shadow: 0 0 8px rgba(125, 211, 252, 0.25);
+        }
+        /* Vibrant & Crisp Typography in Light (Summer) Mode */
+        html:not(.dark) .neon-title {
+            color: #090d16;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 14px rgba(14, 165, 233, 0.25);
+        }
+        html:not(.dark) .neon-accent {
+            color: #1d4ed8;
+            text-shadow: 0 2px 12px rgba(29, 78, 216, 0.35);
+        }
+        html:not(.dark) .neon-subtle {
+            color: #0f172a;
+            font-weight: 600;
+        }
+        /* Realistic Hanging Rope on Top Left */
+        .rope-container {
+            position: fixed;
+            top: 0;
+            left: 100px;
+            z-index: 60;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+            padding: 0 18px 24px 18px;
+        }
+        .rope-container:active {
+            cursor: grabbing;
+        }
+        #ropeLine {
+            transition: height 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        #ropeLine.dragging {
+            transition: none !important;
+        }
+        /* Smooth Scenic Hide/Show Transitions */
+        .scenic-ui {
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+        }
+        body.scenic-mode .scenic-ui {
+            opacity: 0 !important;
+            transform: translateY(18px) scale(0.98) !important;
+            pointer-events: none !important;
+            filter: blur(4px);
+        }
+    </style>
+</head>
+<body class="bg-sky-50 dark:bg-[#040816] text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-500 relative overflow-x-hidden selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- Canvas background for seasonal elements -->
+    <canvas id="bgCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Floating Bottom-Left Scenic Mode Toggle Button -->
+    <button id="scenicToggleBtn" title="Manzara Modu (Yazıları Gizle / Göster)" aria-label="Manzara Modunu Aç/Kapat" class="fixed bottom-7 left-6 z-50 w-12 h-12 rounded-2xl bg-white/90 dark:bg-[#081026]/90 backdrop-blur-xl border border-sky-300 dark:border-cyan-400/50 text-blue-600 dark:text-cyan-300 shadow-lg shadow-sky-300/40 dark:shadow-[0_0_22px_rgba(34,211,238,0.35)] hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center cursor-pointer">
+        <i id="scenicIcon" class="fa-solid fa-eye text-lg"></i>
+    </button>
+
+    <!-- Interactive Certification Bubble (Hovers over Snowman / Dog) -->
+    <div id="certBubble" class="scenic-ui fixed z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-700 rounded-2xl p-4 shadow-2xl w-72 sm:w-80 opacity-0 pointer-events-none transition-all duration-300 transform translate-y-2">
+        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-2 mb-3">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-certificate text-amber-500"></i>
+                <h4 class="font-bold text-xs text-slate-900 dark:text-white">Sertifikalarım</h4>
+            </div>
+            <label for="certUpload" class="cursor-pointer px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold transition-colors flex items-center space-x-1">
+                <i class="fa-solid fa-plus"></i>
+                <span>Yükle</span>
+            </label>
+            <input type="file" id="certUpload" accept=".pdf,image/*" class="hidden" multiple>
+        </div>
+        <div id="certList" class="space-y-2 max-h-40 overflow-y-auto pr-1">
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-xs">
+                <span class="font-medium text-slate-700 dark:text-slate-300 truncate max-w-[180px]">Cisco Network Temelleri.pdf</span>
+                <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded">Doğrulandı</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-xs">
+                <span class="font-medium text-slate-700 dark:text-slate-300 truncate max-w-[180px]">Python & AI Temel Eğitimi</span>
+                <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded">Doğrulandı</span>
+            </div>
+        </div>
+        <p class="text-[10px] text-slate-400 mt-2 text-center">Yeni sertifika eklemek için "Yükle" butonuna tıklayın.</p>
+    </div>
+
+    <!-- Interactive Realistic Drag-to-Pull Hanging Rope (Top Left) -->
+    <div id="ropeTrigger" class="scenic-ui rope-container group flex flex-col items-center" title="Aşağı çekerek defteri aç">
+        <div id="ropeLine" style="height: 140px;" class="w-[4px] bg-gradient-to-b from-amber-900/90 via-amber-700/80 to-amber-900/90 dark:from-amber-700 dark:via-amber-800 dark:to-amber-900 relative origin-top shadow-sm">
+            <div class="absolute bottom-0 -left-1 w-1.5 h-3 bg-amber-800 dark:bg-amber-700 rounded-b-full"></div>
+            <div class="absolute bottom-0 left-0.5 w-1.5 h-3 bg-amber-900 dark:bg-amber-800 rounded-b-full"></div>
+        </div>
+    </div>
+
+    <!-- Perfectly Centered Proportional Notebook Modal (Triggered by Rope Pull) -->
+    <div id="ropeCardModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-300 p-4">
+        <div id="ropeCardContent" class="bg-[#8B5A2B] dark:bg-[#5C3A21] border-4 border-[#5C3A21] dark:border-[#3D2514] rounded-3xl p-6 sm:p-8 max-w-3xl w-full shadow-2xl transform scale-95 transition-all duration-300 relative shadow-[10px_10px_30px_rgba(0,0,0,0.5)]">
+            
+            <button id="closeRopeCard" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/20 hover:bg-white/40 flex items-center justify-center text-white transition-colors z-20">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="relative flex flex-col md:flex-row gap-4">
+                <div class="hidden md:flex flex-col justify-around absolute left-1/2 -translate-x-1/2 top-4 bottom-4 w-6 z-10 pointer-events-none py-4">
+                    <div class="w-full h-3 bg-amber-200 border border-amber-400 rounded-full shadow-md"></div>
+                    <div class="w-full h-3 bg-amber-200 border border-amber-400 rounded-full shadow-md"></div>
+                    <div class="w-full h-3 bg-amber-200 border border-amber-400 rounded-full shadow-md"></div>
+                    <div class="w-full h-3 bg-amber-200 border border-amber-400 rounded-full shadow-md"></div>
+                    <div class="w-full h-3 bg-amber-200 border border-amber-400 rounded-full shadow-md"></div>
+                    <div class="w-full h-3 bg-amber-200 border border-amber-400 rounded-full shadow-md"></div>
+                </div>
+
+                <div class="flex-1 bg-white dark:bg-slate-100 rounded-2xl p-6 text-slate-800 shadow-inner flex flex-col justify-between border-r-2 border-slate-200 relative">
+                    <div>
+                        <div class="flex items-center space-x-3 border-b border-slate-200 pb-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-800">
+                                <i class="fa-solid fa-book text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-base text-slate-900">Sol Sayfa: Proje Bilgisi</h4>
+                                <p class="text-xs text-slate-500">Mert ÇİN Arşivi</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-50/50 rounded-2xl p-4 border border-amber-200/60 space-y-3">
+                            <h5 class="font-bold text-base text-slate-900">Gelişmiş Ağ İzleme Aracı</h5>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Bu defter sayfası, halat mekanizması çekilerek açıldı. İnternet ve Ağ Teknolojileri kapsamında veri akışını izlemek için tasarladığım prototip çalışmamdır.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 text-[11px] text-slate-400 flex items-center justify-between border-t border-slate-100 mt-4">
+                        <span>Sayfa 1</span>
+                        <span><i class="fa-solid fa-network-wired mr-1"></i> Ağ Güvenliği</span>
+                    </div>
+                </div>
+
+                <div class="flex-1 bg-white dark:bg-slate-100 rounded-2xl p-6 text-slate-800 shadow-inner flex flex-col justify-between relative">
+                    <div>
+                        <div class="flex items-center space-x-3 border-b border-slate-200 pb-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-blue-100 border border-blue-300 flex items-center justify-center text-blue-800">
+                                <i class="fa-solid fa-user-graduate text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-base text-slate-900">Sağ Sayfa: Kimlik</h4>
+                                <p class="text-xs text-slate-500">Doğuş Üniversitesi</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
+                            <p><strong>Öğrenci:</strong> Mert ÇİN</p>
+                            <p><strong>Bölüm:</strong> İnternet ve Ağ Teknolojileri (1. Sınıf)</p>
+                            <p><strong>Odak:</strong> Yapay zeka çalışmaları ve yerel ağ altyapı yönetimi.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button id="closeCardBtn" class="w-full py-2.5 rounded-xl bg-[#8B5A2B] hover:bg-[#724822] text-white font-semibold text-xs shadow-md transition-all">
+                            Kapat
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="scenic-ui sticky top-0 z-50 bg-white/95 dark:bg-[#040816]/95 border-b border-sky-200/80 dark:border-cyan-500/30 shadow-sm dark:shadow-none transition-colors duration-500 transform-gpu">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div id="avatarContainer" class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center font-extrabold text-white text-lg shadow-md shadow-sky-400/30 border border-sky-300 transition-colors duration-500">
+                    MÇ
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg leading-tight tracking-tight text-slate-900 dark:text-white neon-title">Mert ÇİN</h1>
+                    <p class="text-xs text-sky-700 dark:text-cyan-300 font-bold neon-subtle">İnternet ve Ağ Teknolojileri</p>
+                </div>
+            </div>
+
+            <!-- Theme Toggle Switch with Sun and Snowflake Icons Framed Outside -->
+            <div class="flex items-center space-x-2.5">
+                <i class="fa-solid fa-sun text-amber-500 text-sm"></i>
+                <button id="themeToggleBtn" aria-label="Tema Değiştir" class="relative w-14 h-7 rounded-full bg-slate-200 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 shadow-inner p-0.5 cursor-pointer transition-colors duration-300 flex items-center">
+                    <!-- Sliding knob -->
+                    <div id="themeKnob" class="w-6 h-6 rounded-full bg-white shadow-md border border-slate-300 transition-transform duration-300 transform translate-x-0"></div>
+                </button>
+                <i class="fa-solid fa-snowflake text-sky-400 text-sm"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="scenic-ui flex-grow max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 z-10 w-full space-y-10 pb-36">
+
+        <!-- Hero Section -->
+        <section class="text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-8 py-6 bg-white/90 dark:bg-[#081026]/80 backdrop-blur-xl border border-sky-200/90 dark:border-cyan-400/35 rounded-3xl p-8 sm:p-12 shadow-xl shadow-sky-200/60 dark:shadow-[0_0_45px_rgba(34,211,238,0.16)] transition-colors duration-500">
+            <div class="space-y-4 max-w-2xl">
+                <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-sky-100 to-blue-100 dark:from-cyan-950/80 dark:to-cyan-950/80 border border-sky-300 dark:border-cyan-400/60 text-blue-700 dark:text-cyan-200 text-xs font-extrabold tracking-wide shadow-sm dark:shadow-[0_0_18px_rgba(34,211,238,0.4)]">
+                    <span class="w-2 h-2 rounded-full bg-blue-600 dark:bg-cyan-300 animate-pulse shadow-[0_0_8px_#2563eb] dark:shadow-[0_0_8px_#67e8f9]"></span>
+                    <span class="neon-subtle text-blue-800 dark:text-cyan-200 font-bold">Aktif Öğrenci & Geliştirici</span>
+                </div>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white neon-title">
+                    Merhaba, Ben <span class="text-blue-700 dark:text-sky-400 neon-accent">Mert ÇİN</span> 👋
+                </h2>
+                <p class="text-slate-900 dark:text-white font-semibold neon-subtle text-base sm:text-lg leading-relaxed">
+                    İnternet ve Ağ Teknolojileri öğrencisiyim. Yapay zeka alanında kendimi geliştiriyor, ve ağ altyapıları üzerine çalışmalar yapıyorum.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-3 justify-center sm:justify-start">
+                    <a href="#projects" class="px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 dark:from-cyan-950/80 dark:to-cyan-950/80 border border-blue-400 dark:border-cyan-400/60 font-bold text-sm text-white hover:from-sky-600 hover:to-blue-700 dark:hover:bg-cyan-900/80 shadow-lg shadow-blue-500/30 dark:shadow-[0_0_20px_rgba(34,211,238,0.35)] transition-all duration-300 flex items-center space-x-2">
+                        <i class="fa-solid fa-code text-white dark:text-cyan-300"></i>
+                        <span>Çalışmalarım</span>
+                    </a>
+                </div>
+            </div>
+            <div class="w-44 h-44 sm:w-56 sm:h-56 rounded-3xl bg-gradient-to-tr from-blue-600 via-cyan-400 to-indigo-500 p-[2px] shadow-2xl dark:shadow-[0_0_35px_rgba(34,211,238,0.4)] flex-shrink-0">
+                <div class="w-full h-full bg-white dark:bg-[#060c1f] rounded-[22px] flex flex-col items-center justify-center text-center p-6 transition-colors duration-500">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-cyan-950/80 border border-blue-100 dark:border-cyan-400/50 flex items-center justify-center text-blue-600 dark:text-cyan-300 mb-3 shadow-sm dark:shadow-[0_0_15px_rgba(34,211,238,0.3)]">
+                        <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                    </div>
+                    <span class="font-bold text-sm tracking-tight text-slate-800 dark:text-white neon-title">Doğuş Üniversitesi</span>
+                    <span class="text-xs text-slate-500 dark:text-cyan-200 mt-1 font-semibold neon-subtle">İnternet ve Ağ Teknolojileri</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Two Split Grid Section: Hakkımda & Portfolyo Amacı -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white/90 dark:bg-[#081026]/80 backdrop-blur-xl border border-sky-200/90 dark:border-cyan-400/35 rounded-3xl p-8 shadow-xl shadow-sky-200/50 dark:shadow-[0_0_35px_rgba(34,211,238,0.12)] transition-colors duration-500 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-cyan-950/80 border border-sky-300 dark:border-cyan-400/50 flex items-center justify-center text-blue-600 dark:text-cyan-300 shadow-sm dark:shadow-[0_0_12px_rgba(34,211,238,0.3)]">
+                            <i class="fa-solid fa-user text-lg"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white neon-title">Hakkımda</h3>
+                    </div>
+                    <p class="text-slate-900 dark:text-white font-medium neon-subtle text-sm sm:text-base leading-relaxed">
+                        Teknolojinin arka planındaki sistemleri, ağ topolojilerini ve veri akışını keşfetmeye büyük bir tutku duyuyorum. Problem çözme odaklı yapım ve analitik düşünce becerimle, dijital dünyada sağlam ve güvenli yapılar kurmayı hedefliyorum. Yapay zeka ve ağ altyapılarını harmanlayarak yenilikçi projeler üretmek temel motivasyonumdur.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-sky-100 dark:border-cyan-500/30 flex items-center justify-between text-xs text-slate-700 dark:text-cyan-200 font-semibold neon-subtle">
+                    <span><i class="fa-solid fa-location-dot mr-1 text-blue-600 dark:text-cyan-300"></i> İstanbul / Türkiye</span>
+                    <span><i class="fa-solid fa-graduation-cap mr-1 text-blue-600 dark:text-cyan-300"></i> 1. Sınıf Öğrencisi</span>
+                </div>
+            </div>
+
+            <div class="bg-white/90 dark:bg-[#081026]/80 backdrop-blur-xl border border-indigo-200/90 dark:border-indigo-400/35 rounded-3xl p-8 shadow-xl shadow-indigo-200/50 dark:shadow-[0_0_35px_rgba(129,140,248,0.14)] transition-colors duration-500 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950/80 border border-indigo-300 dark:border-indigo-400/50 flex items-center justify-center text-indigo-600 dark:text-indigo-300 shadow-sm dark:shadow-[0_0_12px_rgba(129,140,248,0.3)]">
+                            <i class="fa-solid fa-bullseye text-lg"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white neon-title">Portfolyonun Amacı</h3>
+                    </div>
+                    <p class="text-slate-900 dark:text-white font-medium neon-subtle text-sm sm:text-base leading-relaxed">
+                        Bu portfolyo sitesini; öğrendiğim teknik bilgileri sergilemek, geliştirdiğim projeleri tek bir merkezde toplamak ve gelecekteki kariyer yolculuğumda profesyonel bir dijital kimlik oluşturmak amacıyla açtım. Kendimi sürekli güncel tutarak, öğrendiğim yenilikleri bu platform üzerinde paylaşmayı ve sektördeki gelişimimi somut bir şekilde yansıtmayı hedefliyorum.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-indigo-100 dark:border-indigo-500/30 flex items-center justify-between text-xs text-slate-700 dark:text-indigo-200 font-semibold neon-subtle">
+                    <span><i class="fa-solid fa-compass mr-1 text-indigo-600 dark:text-indigo-300"></i> Dijital Kimlik & Projeler</span>
+                    <span><i class="fa-solid fa-rocket mr-1 text-indigo-600 dark:text-indigo-300"></i> Sürekli Gelişim</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Eğitim ve Yetkinlikler Info Box -->
+        <section class="bg-white/90 dark:bg-[#081026]/80 backdrop-blur-xl border border-sky-200/90 dark:border-cyan-400/35 rounded-3xl p-8 shadow-xl shadow-sky-200/50 dark:shadow-[0_0_35px_rgba(34,211,238,0.12)] transition-colors duration-500">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/80 border border-amber-300 dark:border-amber-400/50 flex items-center justify-center text-amber-600 dark:text-amber-300 shadow-sm dark:shadow-[0_0_12px_rgba(251,191,36,0.3)]">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white neon-title">Eğitim ve Yetkinlikler</h3>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="p-5 rounded-2xl bg-sky-50/90 dark:bg-[#0c1633]/90 border border-sky-200 dark:border-cyan-400/40 shadow-sm dark:shadow-[0_0_15px_rgba(34,211,238,0.1)]">
+                    <div class="text-blue-700 dark:text-cyan-300 font-extrabold mb-1 neon-title"><i class="fa-solid fa-university mr-2"></i>Doğuş Üniversitesi</div>
+                    <p class="text-xs text-slate-900 dark:text-white font-semibold neon-subtle">İnternet ve Ağ Teknolojileri Bölümü</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-indigo-50/90 dark:bg-[#0c1633]/90 border border-indigo-200 dark:border-indigo-400/40 shadow-sm dark:shadow-[0_0_15px_rgba(129,140,248,0.1)]">
+                    <div class="text-indigo-700 dark:text-indigo-300 font-extrabold mb-1 neon-title"><i class="fa-solid fa-microchip mr-2"></i>Odak Alanları</div>
+                    <p class="text-xs text-slate-900 dark:text-white font-semibold neon-subtle">Ağ Altyapısı, Yapay Zeka & Web Geliştirme</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-emerald-50/90 dark:bg-[#0c1633]/90 border border-emerald-200 dark:border-emerald-400/40 shadow-sm dark:shadow-[0_0_15px_rgba(52,211,153,0.1)]">
+                    <div class="text-emerald-700 dark:text-emerald-300 font-extrabold mb-1 neon-title"><i class="fa-solid fa-network-wired mr-2"></i>Ağ Sistemleri</div>
+                    <p class="text-xs text-slate-900 dark:text-white font-semibold neon-subtle">Yerel Ağ Yönetimi & Altyapı</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Öne Çıkan Çalışmalar (Projects Grid) -->
+        <section id="projects" class="space-y-6">
+            <div class="flex items-center justify-between">
+                <h3 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white neon-title">Öne Çıkan Çalışmalar</h3>
+                <span class="text-xs font-extrabold text-blue-700 dark:text-cyan-300 uppercase tracking-wider neon-subtle">Güncel Projeler</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="bg-white/90 dark:bg-[#081026]/80 backdrop-blur-xl border border-sky-200/90 dark:border-cyan-400/35 rounded-3xl p-6 shadow-xl shadow-sky-200/50 dark:shadow-[0_0_25px_rgba(34,211,238,0.14)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-cyan-950/80 border border-sky-300 dark:border-cyan-400/50 flex items-center justify-center text-blue-600 dark:text-cyan-300 mb-4 shadow-sm dark:shadow-[0_0_12px_rgba(34,211,238,0.3)]">
+                            <i class="fa-solid fa-server text-xl"></i>
+                        </div>
+                        <h4 class="font-extrabold text-lg mb-2 text-slate-900 dark:text-white neon-title">Yerel Ağ Simülasyonu</h4>
+                        <p class="text-slate-900 dark:text-white font-medium neon-subtle text-sm leading-relaxed">
+                            Cisco Packet Tracer ve modern ağ topolojileri kullanarak kurulan örnek kurumsal yerel ağ altyapı tasarımı.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sky-100 dark:border-cyan-500/30 flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-cyan-200">
+                        <span>Ağ Mimarisi</span>
+                        <span class="text-blue-700 dark:text-cyan-300 font-extrabold neon-subtle">Devam Ediyor</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white/90 dark:bg-[#081026]/80 backdrop-blur-xl border border-indigo-200/90 dark:border-indigo-400/35 rounded-3xl p-6 shadow-xl shadow-indigo-200/50 dark:shadow-[0_0_25px_rgba(129,140,248,0.14)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950/80 border border-indigo-300 dark:border-indigo-400/50 flex items-center justify-center text-indigo-600 dark:text-indigo-300 mb-4 shadow-sm dark:shadow-[0_0_12px_rgba(129,140,248,0.3)]">
+                            <i class="fa-solid fa-brain text-xl"></i>
+                        </div>
+                        <h4 class="font-extrabold text-lg mb-2 text-slate-900 dark:text-white neon-title">Yapay Zeka Destekli Asistan</h4>
+                        <p class="text-slate-900 dark:text-white font-medium neon-subtle text-sm leading-relaxed">
+                            Python ve modern LLM API'leri entegre edilerek geliştirilen akıllı soru-cevap ve veri analiz aracı.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-indigo-100 dark:border-indigo-500/30 flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-indigo-200">
+                        <span>Python / AI</span>
+                        <span class="text-indigo-700 dark:text-indigo-300 font-extrabold neon-subtle">Tamamlandı</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-white/90 dark:bg-[#081026]/80 backdrop-blur-xl border border-amber-200/90 dark:border-amber-400/35 rounded-3xl p-6 shadow-xl shadow-amber-200/50 dark:shadow-[0_0_25px_rgba(251,191,36,0.14)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950/80 border border-amber-300 dark:border-amber-400/50 flex items-center justify-center text-amber-600 dark:text-amber-300 mb-4 shadow-sm dark:shadow-[0_0_12px_rgba(251,191,36,0.3)]">
+                            <i class="fa-solid fa-globe text-xl"></i>
+                        </div>
+                        <h4 class="font-extrabold text-lg mb-2 text-slate-900 dark:text-white neon-title">Kişisel Portfolyo Sitesi</h4>
+                        <p class="text-slate-900 dark:text-white font-medium neon-subtle text-sm leading-relaxed">
+                            Dinamik sezon efektleri (Yaz/Kış modları, kar/çimen zeminleri, ışıklı ipler) içeren modern web arayüzü.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-amber-100 dark:border-amber-500/30 flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-amber-200">
+                        <span>HTML / Tailwind</span>
+                        <span class="text-amber-700 dark:text-amber-300 font-extrabold neon-subtle">Aktif</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- İletişim / Mail Bölümü -->
+        <section id="contact" class="bg-white/90 dark:bg-[#081026]/80 backdrop-blur-xl border border-sky-200/90 dark:border-cyan-400/35 rounded-3xl p-8 shadow-xl shadow-sky-200/50 dark:shadow-[0_0_35px_rgba(34,211,238,0.14)] transition-colors duration-500 text-center space-y-4">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-sky-100 dark:bg-cyan-950/80 border border-sky-300 dark:border-cyan-400/50 flex items-center justify-center text-blue-600 dark:text-cyan-300 shadow-sm dark:shadow-[0_0_15px_rgba(34,211,238,0.35)]">
+                <i class="fa-solid fa-envelope text-xl"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white neon-title">İletişime Geçin</h3>
+            <p class="text-slate-900 dark:text-white font-medium neon-subtle text-sm max-w-md mx-auto">
+                Sorularınız, projeleriniz veya iş birlikleri için doğrudan e-posta adresim üzerinden bana ulaşabilirsiniz.
+            </p>
+            <div class="pt-2">
+                <a href="mailto:202607124007@dogus.edu.tr" class="inline-flex items-center space-x-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-cyan-400 dark:to-cyan-400 hover:from-blue-700 hover:to-indigo-700 dark:hover:bg-cyan-300 text-white dark:text-slate-950 font-extrabold text-sm transition-all shadow-lg shadow-blue-500/35 dark:shadow-[0_0_25px_rgba(34,211,238,0.75)]">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>202607124007@dogus.edu.tr</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="scenic-ui mt-auto border-t border-sky-200 dark:border-cyan-500/30 py-6 text-center text-xs text-slate-700 dark:text-cyan-100 font-semibold neon-subtle bg-white/80 dark:bg-[#040816]/85 backdrop-blur-md z-10 transition-colors duration-500">
+        <p>&copy; 2026 Mert ÇİN. Tüm hakları saklıdır. Doğuş Üniversitesi - İnternet ve Ağ Teknolojileri | E-posta: 202607124007@dogus.edu.tr</p>
+    </footer>
+
+    <!-- Interactive Script & Animated Background Canvas -->
+    <script>
+        window.isScenicMode = false;
+        let isScenicMode = false;
+        let celebrationTimer = null;
+
+        const htmlEl = document.documentElement;
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+        let angle = 0;
+        let dogBounce = 0;
+        let isDogHovered = false;
+
+        // Seasonal & Celebration Particle Arrays
+        const snowflakes = [];
+        const clouds = [];
+        const butterflies = [];
+        const leaves = [];
+        const fireworks = [];
+        const textFireworks = [];
+        const confetti = [];
+
+        // Trigger cheerful dog jump without audio
+        function triggerDogJump() {
+            dogBounce = 14;
+        }
+
+        // Sample pixel coordinates for "DOĞUŞ ÜNİVERSİTESİ" and subtitle firework particles
+        function createTextFireworkParticles(text, cx, cy, subText = '') {
+            const offCanvas = document.createElement('canvas');
+            const offCtx = offCanvas.getContext('2d');
+            offCanvas.width = Math.min(width - 20, 1280);
+            offCanvas.height = subText ? 340 : 220;
+
+            const fontSize = Math.max(36, Math.min(76, Math.floor(offCanvas.width / 12.5)));
+            offCtx.font = `900 ${fontSize}px Inter, sans-serif`;
+            offCtx.textAlign = 'center';
+            offCtx.textBaseline = 'middle';
+            offCtx.fillStyle = '#ffffff';
+
+            if (subText) {
+                offCtx.fillText(text, offCanvas.width / 2, offCanvas.height * 0.34);
+                const subFontSize = Math.max(24, Math.min(48, Math.floor(offCanvas.width / 18.5)));
+                offCtx.font = `900 ${subFontSize}px Inter, sans-serif`;
+                offCtx.fillText(subText, offCanvas.width / 2, offCanvas.height * 0.72);
+            } else {
+                offCtx.fillText(text, offCanvas.width / 2, offCanvas.height / 2);
+            }
+
+            const imgData = offCtx.getImageData(0, 0, offCanvas.width, offCanvas.height).data;
+            const step = width < 640 ? 2 : 3;
+            const isDark = htmlEl.classList.contains('dark');
+            const sparkColors = isDark
+                ? ['#ef4444', '#dc2626', '#22c55e', '#10b981', '#ffffff', '#ffffff']
+                : ['#dc2626', '#16a34a', '#1d4ed8', '#d97706', '#9333ea'];
+
+            for (let y = 0; y < offCanvas.height; y += step) {
+                for (let x = 0; x < offCanvas.width; x += step) {
+                    const idx = (y * offCanvas.width + x) * 4;
+                    if (imgData[idx + 3] > 128) {
+                        const targetX = cx - offCanvas.width / 2 + x;
+                        const targetY = cy - offCanvas.height / 2 + y;
+                        const isSubtitle = subText && y > offCanvas.height * 0.52;
+                        textFireworks.push({
+                            x: cx + (Math.random() - 0.5) * 40,
+                            y: cy + (Math.random() - 0.5) * 40,
+                            targetX: targetX,
+                            targetY: targetY,
+                            color: sparkColors[Math.floor(Math.random() * sparkColors.length)],
+                            radius: isSubtitle ? (width < 640 ? 2.0 : 2.5) : (width < 640 ? 2.3 : 2.9),
+                            alpha: 1,
+                            life: 0,
+                            maxLife: 320 + Math.floor(Math.random() * 60),
+                            twinkleOffset: Math.random() * Math.PI * 2
+                        });
+                    }
+                }
+            }
+        }
+
+        // Launch Fireworks (Dark Mode) or Confetti (Light Mode)
+        function launchCelebration() {
+            const isDark = htmlEl.classList.contains('dark');
+            if (isDark) {
+                const bursts = [
+                    { x: width * 0.5, y: height * 0.35, delay: 0 },
+                    { x: width * 0.36, y: height * 0.28, delay: 350 },
+                    { x: width * 0.64, y: height * 0.28, delay: 700 },
+                    { x: width * 0.5, y: height * 0.24, delay: 1100 }
+                ];
+                const colors = ['#ef4444', '#22c55e', '#ffffff', '#38bdf8', '#fbbf24'];
+
+                bursts.forEach(b => {
+                    setTimeout(() => {
+                        if (!isScenicMode) return;
+                        const mainColor = colors[Math.floor(Math.random() * colors.length)];
+                        const secondColor = colors[Math.floor(Math.random() * colors.length)];
+                        const count = 85;
+                        for (let i = 0; i < count; i++) {
+                            const theta = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.1;
+                            const speed = 1.8 + Math.random() * 4.5;
+                            fireworks.push({
+                                x: b.x,
+                                y: b.y,
+                                vx: Math.cos(theta) * speed,
+                                vy: Math.sin(theta) * speed,
+                                alpha: 1,
+                                decay: 0.004 + Math.random() * 0.003,
+                                color: i % 2 === 0 ? mainColor : secondColor,
+                                radius: 2.2 + Math.random() * 1.8,
+                                trail: []
+                            });
+                        }
+                    }, b.delay);
+                });
+
+                setTimeout(() => {
+                    if (!isScenicMode) return;
+                    createTextFireworkParticles('DOĞUŞ ÜNİVERSİTESİ', width * 0.5, height * 0.38, 'İNTERNET VE AĞ TEKNOLOJİLERİ');
+                }, 1350);
+            } else {
+                const confettiColors = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899'];
+                for (let wave = 0; wave < 2; wave++) {
+                    setTimeout(() => {
+                        if (!isScenicMode) return;
+                        for (let i = 0; i < 110; i++) {
+                            const theta = -Math.PI / 2 + (Math.random() - 0.5) * 1.7;
+                            const speed = 3 + Math.random() * 7;
+                            confetti.push({
+                                x: width * 0.5 + (Math.random() - 0.5) * 60,
+                                y: height * 0.52,
+                                vx: Math.cos(theta) * speed,
+                                vy: Math.sin(theta) * speed,
+                                w: 6 + Math.random() * 6,
+                                h: 4 + Math.random() * 4,
+                                color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                                rotation: Math.random() * Math.PI * 2,
+                                rotSpeed: (Math.random() - 0.5) * 0.18,
+                                wobble: Math.random() * Math.PI * 2,
+                                alpha: 1
+                            });
+                        }
+                    }, wave * 650);
+                }
+
+                setTimeout(() => {
+                    if (!isScenicMode) return;
+                    createTextFireworkParticles('DOĞUŞ ÜNİVERSİTESİ', width * 0.5, height * 0.36, 'İNTERNET VE AĞ TEKNOLOJİLERİ');
+                }, 900);
+            }
+        }
+
+        // Resize Canvas Handler
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initParticles();
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        // Initialize Seasonal Particles
+        function initParticles() {
+            snowflakes.length = 0;
+            clouds.length = 0;
+            butterflies.length = 0;
+            leaves.length = 0;
+
+            const snowCount = Math.min(Math.floor(width / 10), 140);
+            for (let i = 0; i < snowCount; i++) {
+                snowflakes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: 1.5 + Math.random() * 3.2,
+                    d: Math.random() * snowCount,
+                    speed: 0.6 + Math.random() * 1.3
+                });
+            }
+
+            for (let i = 0; i < 5; i++) {
+                clouds.push({
+                    x: Math.random() * width,
+                    y: 50 + Math.random() * (height * 0.25),
+                    scale: 0.7 + Math.random() * 0.6,
+                    speed: 0.15 + Math.random() * 0.2
+                });
+            }
+
+            const bColors = ['#f59e0b', '#38bdf8', '#ec4899', '#a855f7'];
+            for (let i = 0; i < 6; i++) {
+                butterflies.push({
+                    x: Math.random() * width,
+                    y: height * 0.45 + Math.random() * (height * 0.35),
+                    vx: (Math.random() - 0.5) * 1.4,
+                    vy: (Math.random() - 0.5) * 0.8,
+                    wingPhase: Math.random() * Math.PI * 2,
+                    color: bColors[i % bColors.length]
+                });
+            }
+
+            const lColors = ['#22c55e', '#16a34a', '#84cc16', '#eab308'];
+            for (let i = 0; i < 18; i++) {
+                leaves.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: 4 + Math.random() * 4,
+                    speedY: 0.6 + Math.random() * 0.9,
+                    sway: Math.random() * Math.PI * 2,
+                    color: lColors[i % lColors.length]
+                });
+            }
+        }
+        initParticles();
+
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeKnob = document.getElementById('themeKnob');
+
+        function updateThemeUI() {
+            const isDark = htmlEl.classList.contains('dark');
+            if (isDark) {
+                themeKnob.style.transform = 'translateX(28px)';
+            } else {
+                themeKnob.style.transform = 'translateX(0px)';
+            }
+        }
+        updateThemeUI();
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            updateThemeUI();
+        });
+
+        // Scenic Mode Toggle Logic
+        const scenicToggleBtn = document.getElementById('scenicToggleBtn');
+        const scenicIcon = document.getElementById('scenicIcon');
+
+        scenicToggleBtn.addEventListener('click', () => {
+            isScenicMode = !isScenicMode;
+            window.isScenicMode = isScenicMode;
+            document.body.classList.toggle('scenic-mode', isScenicMode);
+
+            if (isScenicMode) {
+                scenicIcon.className = 'fa-solid fa-eye-slash text-lg';
+                clearTimeout(celebrationTimer);
+                celebrationTimer = setTimeout(() => {
+                    if (isScenicMode) launchCelebration();
+                }, 420);
+            } else {
+                scenicIcon.className = 'fa-solid fa-eye text-lg';
+                clearTimeout(celebrationTimer);
+                fireworks.length = 0;
+                textFireworks.length = 0;
+                confetti.length = 0;
+            }
+        });
+
+        // Interactive Hanging Rope Drag-to-Pull Logic
+        const ropeTrigger = document.getElementById('ropeTrigger');
+        const ropeLine = document.getElementById('ropeLine');
+        const ropeCardModal = document.getElementById('ropeCardModal');
+        const ropeCardContent = document.getElementById('ropeCardContent');
+        const closeRopeCard = document.getElementById('closeRopeCard');
+        const closeCardBtn = document.getElementById('closeCardBtn');
+
+        let isDraggingRope = false;
+        let hasDraggedRope = false;
+        let startY = 0;
+        const baseRopeHeight = 140;
+
+        function releaseRope() {
+            isDraggingRope = false;
+            ropeLine.classList.remove('dragging');
+            ropeLine.style.height = `${baseRopeHeight}px`;
+        }
+
+        function openNotebookModal() {
+            ropeCardModal.classList.remove('opacity-0', 'pointer-events-none');
+            ropeCardContent.classList.remove('scale-95');
+            ropeCardContent.classList.add('scale-100');
+        }
+
+        function closeNotebookModal() {
+            ropeCardModal.classList.add('opacity-0', 'pointer-events-none');
+            ropeCardContent.classList.remove('scale-100');
+            ropeCardContent.classList.add('scale-95');
+        }
+
+        ropeTrigger.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            isDraggingRope = true;
+            hasDraggedRope = false;
+            startY = e.clientY;
+            ropeLine.classList.add('dragging');
+        });
+
+        ropeTrigger.addEventListener('touchstart', (e) => {
+            isDraggingRope = true;
+            hasDraggedRope = false;
+            startY = e.touches[0].clientY;
+            ropeLine.classList.add('dragging');
+        }, { passive: true });
+
+        window.addEventListener('mousemove', (e) => {
+            if (isDraggingRope) {
+                const rawDelta = Math.max(0, e.clientY - startY);
+                if (rawDelta > 5) hasDraggedRope = true;
+                const deltaY = Math.min(115, rawDelta);
+                ropeLine.style.height = `${baseRopeHeight + deltaY}px`;
+                if (deltaY >= 80) {
+                    releaseRope();
+                    openNotebookModal();
+                }
+            }
+
+            // Check hover over Snowman / Dog for Certification Bubble
+            if (!isScenicMode) {
+                const figureX = width * 0.91;
+                const figureY = height - 85;
+                const dist = Math.hypot(e.clientX - figureX, e.clientY - figureY);
+                const certBubble = document.getElementById('certBubble');
+                if (dist < 75) {
+                    certBubble.style.left = `${Math.max(16, Math.min(width - 336, figureX - 150))}px`;
+                    certBubble.style.bottom = `165px`;
+                    certBubble.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+                } else if (!certBubble.matches(':hover')) {
+                    certBubble.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+                }
+            }
+
+            // Hover over the cute dog in light mode triggers a happy jump
+            const isDark = htmlEl.classList.contains('dark');
+            const figureX = width * 0.91;
+            const figureY = height - 65;
+            const hoveringDog = !isDark && Math.hypot(e.clientX - figureX, e.clientY - figureY) < 65;
+            if (hoveringDog) {
+                document.body.style.cursor = 'pointer';
+                if (!isDogHovered) {
+                    isDogHovered = true;
+                    triggerDogJump();
+                }
+            } else {
+                isDogHovered = false;
+                if (!isDraggingRope) {
+                    document.body.style.cursor = '';
+                }
+            }
+        });
+
+        // Touch support on mobile when tapping near the dog
+        window.addEventListener('touchstart', (e) => {
+            if (htmlEl.classList.contains('dark')) return;
+            if (e.touches && e.touches.length > 0) {
+                const figureX = width * 0.91;
+                const figureY = height - 65;
+                if (Math.hypot(e.touches[0].clientX - figureX, e.touches[0].clientY - figureY) < 70) {
+                    triggerDogJump();
+                }
+            }
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (!isDraggingRope) return;
+            const rawDelta = Math.max(0, e.touches[0].clientY - startY);
+            if (rawDelta > 5) hasDraggedRope = true;
+            const deltaY = Math.min(115, rawDelta);
+            ropeLine.style.height = `${baseRopeHeight + deltaY}px`;
+            if (deltaY >= 80) {
+                releaseRope();
+                openNotebookModal();
+            }
+        }, { passive: true });
+
+        window.addEventListener('mouseup', () => {
+            if (isDraggingRope) {
+                releaseRope();
+            }
+        });
+
+        window.addEventListener('touchend', () => {
+            if (isDraggingRope) {
+                releaseRope();
+            }
+        });
+
+        ropeTrigger.addEventListener('click', () => {
+            if (hasDraggedRope) {
+                hasDraggedRope = false;
+                return;
+            }
+            ropeLine.classList.remove('dragging');
+            ropeLine.style.height = `${baseRopeHeight + 55}px`;
+            setTimeout(() => {
+                ropeLine.style.height = `${baseRopeHeight}px`;
+                openNotebookModal();
+            }, 180);
+        });
+
+        window.addEventListener('touchend', () => {
+            if (isDraggingRope) {
+                isDraggingRope = false;
+                ropeLine.style.height = `${baseRopeHeight}px`;
+            }
+        });
+
+        ropeTrigger.addEventListener('click', () => {
+            openNotebookModal();
+        });
+
+        closeRopeCard.addEventListener('click', closeNotebookModal);
+        closeCardBtn.addEventListener('click', closeNotebookModal);
+        ropeCardModal.addEventListener('click', (e) => {
+            if (e.target === ropeCardModal) closeNotebookModal();
+        });
+
+        // Certificate Upload Handler
+        const certUpload = document.getElementById('certUpload');
+        const certList = document.getElementById('certList');
+        certUpload.addEventListener('change', (e) => {
+            Array.from(e.target.files).forEach(file => {
+                const item = document.createElement('div');
+                item.className = 'p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-xs';
+                item.innerHTML = `
+                    <span class="font-medium text-slate-700 dark:text-slate-300 truncate max-w-[180px]">${file.name}</span>
+                    <span class="text-[10px] text-blue-600 dark:text-cyan-400 font-semibold bg-blue-50 dark:bg-cyan-950/40 px-2 py-0.5 rounded">Yeni</span>
+                `;
+                certList.prepend(item);
+            });
+        });
+
+        // Drawing Functions for Realistic Seasonal Landscape
+        function drawPineTree(x, groundY, scale, isDark) {
+            ctx.save();
+            ctx.translate(x, groundY);
+            ctx.scale(scale, scale);
+
+            // Ground Contact Shadow
+            ctx.beginPath();
+            ctx.ellipse(0, 2, 42, 7, 0, 0, Math.PI * 2);
+            ctx.fillStyle = isDark ? 'rgba(2, 6, 23, 0.45)' : 'rgba(15, 23, 42, 0.16)';
+            ctx.fill();
+
+            // Realistic Tapered Tree Trunk with Bark Shading
+            const trunkGrad = ctx.createLinearGradient(-12, 0, 12, 0);
+            if (isDark) {
+                trunkGrad.addColorStop(0, '#1e110a');
+                trunkGrad.addColorStop(0.5, '#3b2314');
+                trunkGrad.addColorStop(1, '#140b06');
+            } else {
+                trunkGrad.addColorStop(0, '#3e2415');
+                trunkGrad.addColorStop(0.5, '#6b4226');
+                trunkGrad.addColorStop(1, '#2b180d');
+            }
+            ctx.beginPath();
+            ctx.moveTo(-11, 2);
+            ctx.lineTo(-7, -38);
+            ctx.lineTo(7, -38);
+            ctx.lineTo(11, 2);
+            ctx.closePath();
+            ctx.fillStyle = trunkGrad;
+            ctx.fill();
+
+            // 4 Lush, Organic Multi-Branched Foliage Tiers
+            const tiers = [
+                { baseY: -26, topY: -84, width: 78 },
+                { baseY: -56, topY: -112, width: 64 },
+                { baseY: -84, topY: -136, width: 48 },
+                { baseY: -108, topY: -156, width: 32 }
+            ];
+
+            tiers.forEach((t, idx) => {
+                // Soft Drop Shadow Under Each Foliage Tier
+                if (idx > 0) {
+                    ctx.beginPath();
+                    ctx.ellipse(0, t.baseY + 3, t.width * 0.42, 6, 0, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+                    ctx.fill();
+                }
+
+                // Organic Curved Boughs with Jagged Pine Tips
+                const grad = ctx.createLinearGradient(-t.width * 0.5, t.topY, t.width * 0.5, t.baseY);
+                if (isDark) {
+                    grad.addColorStop(0, '#134e4a');
+                    grad.addColorStop(0.45, '#0f3d2e');
+                    grad.addColorStop(1, '#051b14');
+                } else {
+                    grad.addColorStop(0, '#4ade80');
+                    grad.addColorStop(0.45, '#16a34a');
+                    grad.addColorStop(1, '#14532d');
+                }
+
+                ctx.beginPath();
+                ctx.moveTo(0, t.topY);
+                // Left bough curve with scalloped branch tips
+                ctx.quadraticCurveTo(-t.width * 0.25, t.topY + (t.baseY - t.topY) * 0.55, -t.width * 0.5, t.baseY - 4);
+                ctx.lineTo(-t.width * 0.34, t.baseY + 2);
+                ctx.lineTo(-t.width * 0.22, t.baseY - 3);
+                ctx.lineTo(-t.width * 0.10, t.baseY + 3);
+                ctx.lineTo(0, t.baseY - 2);
+                ctx.lineTo(t.width * 0.10, t.baseY + 3);
+                ctx.lineTo(t.width * 0.22, t.baseY - 3);
+                ctx.lineTo(t.width * 0.34, t.baseY + 2);
+                ctx.lineTo(t.width * 0.5, t.baseY - 4);
+                // Right bough curve back to apex
+                ctx.quadraticCurveTo(t.width * 0.25, t.topY + (t.baseY - t.topY) * 0.55, 0, t.topY);
+                ctx.closePath();
+                ctx.fillStyle = grad;
+                ctx.fill();
+
+                // Realistic Snow Drapes on Each Bough in Winter Mode
+                if (isDark) {
+                    const snowGrad = ctx.createLinearGradient(0, t.topY, 0, t.topY + (t.baseY - t.topY) * 0.55);
+                    snowGrad.addColorStop(0, '#ffffff');
+                    snowGrad.addColorStop(1, '#cbd5e1');
+
+                    ctx.beginPath();
+                    ctx.moveTo(0, t.topY);
+                    ctx.quadraticCurveTo(-t.width * 0.16, t.topY + (t.baseY - t.topY) * 0.32, -t.width * 0.31, t.topY + (t.baseY - t.topY) * 0.52);
+                    ctx.quadraticCurveTo(-t.width * 0.18, t.topY + (t.baseY - t.topY) * 0.42, -t.width * 0.08, t.topY + (t.baseY - t.topY) * 0.54);
+                    ctx.quadraticCurveTo(0, t.topY + (t.baseY - t.topY) * 0.40, t.width * 0.08, t.topY + (t.baseY - t.topY) * 0.54);
+                    ctx.quadraticCurveTo(t.width * 0.18, t.topY + (t.baseY - t.topY) * 0.42, t.width * 0.31, t.topY + (t.baseY - t.topY) * 0.52);
+                    ctx.quadraticCurveTo(t.width * 0.16, t.topY + (t.baseY - t.topY) * 0.32, 0, t.topY);
+                    ctx.closePath();
+                    ctx.fillStyle = snowGrad;
+                    ctx.fill();
+                }
+            });
+
+            if (isDark) {
+                // Draped Garland Wire Across Tiers
+                ctx.strokeStyle = 'rgba(15, 23, 42, 0.65)';
+                ctx.lineWidth = 1.4;
+                ctx.beginPath();
+                ctx.moveTo(-26, -42);
+                ctx.quadraticCurveTo(0, -34, 28, -44);
+                ctx.moveTo(-20, -72);
+                ctx.quadraticCurveTo(0, -64, 22, -74);
+                ctx.moveTo(-13, -100);
+                ctx.quadraticCurveTo(0, -94, 14, -102);
+                ctx.stroke();
+
+                // Glowing String Lights on Tree
+                const lightColors = ['#ef4444', '#38bdf8', '#fbbf24', '#22c55e', '#f472b6'];
+                const lights = [
+                    { lx: -24, ly: -42 }, { lx: -8, ly: -37 }, { lx: 9, ly: -37 }, { lx: 25, ly: -43 },
+                    { lx: -18, ly: -71 }, { lx: -2, ly: -66 }, { lx: 15, ly: -71 },
+                    { lx: -11, ly: -99 }, { lx: 2, ly: -95 }, { lx: 12, ly: -100 },
+                    { lx: -5, ly: -124 }, { lx: 6, ly: -123 }
+                ];
+                lights.forEach((l, idx) => {
+                    const pulse = 0.65 + 0.35 * Math.sin(angle * 3.5 + idx);
+                    ctx.beginPath();
+                    ctx.arc(l.lx, l.ly, 2.8, 0, Math.PI * 2);
+                    ctx.fillStyle = lightColors[idx % lightColors.length];
+                    ctx.shadowColor = lightColors[idx % lightColors.length];
+                    ctx.shadowBlur = 11 * pulse;
+                    ctx.fill();
+                });
+                ctx.shadowBlur = 0;
+
+                // 5-Pointed Glowing Golden Star at Top
+                ctx.save();
+                ctx.translate(0, -160);
+                ctx.fillStyle = '#fde047';
+                ctx.shadowColor = '#facc15';
+                ctx.shadowBlur = 16;
+                ctx.beginPath();
+                for (let i = 0; i < 5; i++) {
+                    const outerAngle = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+                    const innerAngle = outerAngle + Math.PI / 5;
+                    ctx.lineTo(Math.cos(outerAngle) * 7.5, Math.sin(outerAngle) * 7.5);
+                    ctx.lineTo(Math.cos(innerAngle) * 3.2, Math.sin(innerAngle) * 3.2);
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            ctx.restore();
+        }
+
+        function drawSnowman(x, groundY) {
+            ctx.save();
+            ctx.translate(x, groundY);
+
+            // Ground shadow
+            ctx.beginPath();
+            ctx.ellipse(0, 2, 28, 6, 0, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(2, 6, 23, 0.45)';
+            ctx.fill();
+
+            // Bottom snowball
+            const bGrad = ctx.createRadialGradient(-7, -25, 4, 0, -20, 24);
+            bGrad.addColorStop(0, '#ffffff');
+            bGrad.addColorStop(1, '#cbd5e1');
+            ctx.fillStyle = bGrad;
+            ctx.beginPath();
+            ctx.arc(0, -20, 23, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Middle snowball
+            const mGrad = ctx.createRadialGradient(-5, -54, 3, 0, -50, 17);
+            mGrad.addColorStop(0, '#ffffff');
+            mGrad.addColorStop(1, '#cbd5e1');
+            ctx.fillStyle = mGrad;
+            ctx.beginPath();
+            ctx.arc(0, -50, 16.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Head snowball
+            const hGrad = ctx.createRadialGradient(-4, -78, 2, 0, -74, 12);
+            hGrad.addColorStop(0, '#ffffff');
+            hGrad.addColorStop(1, '#cbd5e1');
+            ctx.fillStyle = hGrad;
+            ctx.beginPath();
+            ctx.arc(0, -74, 12, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Twig arms
+            ctx.strokeStyle = '#5c3a21';
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-14, -52);
+            ctx.lineTo(-30, -64);
+            ctx.moveTo(-25, -60);
+            ctx.lineTo(-29, -68);
+            ctx.moveTo(14, -52);
+            ctx.lineTo(30, -62);
+            ctx.moveTo(25, -59);
+            ctx.lineTo(31, -55);
+            ctx.stroke();
+
+            // Red scarf
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.roundRect(-12, -64, 24, 6, 3);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.roundRect(4, -62, 6, 17, 3);
+            ctx.fill();
+
+            // Coal buttons
+            ctx.fillStyle = '#1e293b';
+            [-54, -46, -24, -15].forEach(by => {
+                ctx.beginPath();
+                ctx.arc(0, by, 2, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Eyes
+            ctx.beginPath();
+            ctx.arc(-4.2, -77, 1.6, 0, Math.PI * 2);
+            ctx.arc(4.2, -77, 1.6, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Carrot nose
+            ctx.fillStyle = '#f97316';
+            ctx.beginPath();
+            ctx.moveTo(0, -74);
+            ctx.lineTo(11, -72);
+            ctx.lineTo(0, -70);
+            ctx.closePath();
+            ctx.fill();
+
+            // Cozy top hat
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.roundRect(-14, -86, 28, 3.5, 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.roundRect(-9, -101, 18, 16, 2);
+            ctx.fill();
+            ctx.fillStyle = '#ef4444';
+            ctx.fillRect(-9, -90, 18, 3);
+
+            ctx.restore();
+        }
+
+        function drawCuteDog(x, groundY) {
+            if (dogBounce > 0) {
+                dogBounce = Math.max(0, dogBounce - 0.65);
+            }
+            const jumpOffset = dogBounce > 0 ? Math.abs(Math.sin(dogBounce * 0.45)) * 18 : 0;
+
+            ctx.save();
+            ctx.translate(x, groundY - jumpOffset);
+
+            // Ground shadow
+            ctx.beginPath();
+            ctx.ellipse(0, jumpOffset + 2, 24 - jumpOffset * 0.3, 5, 0, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+            ctx.fill();
+
+            // Wagging fluffy tail
+            const tailWag = Math.sin(angle * (dogBounce > 0 ? 18 : 7)) * 0.45;
+            ctx.save();
+            ctx.translate(15, -16);
+            ctx.rotate(tailWag);
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 6;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(10, -10, 7, -18);
+            ctx.stroke();
+            ctx.restore();
+
+            // Back legs
+            ctx.fillStyle = '#b45309';
+            ctx.beginPath();
+            ctx.roundRect(6, -12, 8, 13, 4);
+            ctx.fill();
+
+            // Golden fur body
+            const bodyGrad = ctx.createLinearGradient(-15, -30, 15, 0);
+            bodyGrad.addColorStop(0, '#fbbf24');
+            bodyGrad.addColorStop(1, '#d97706');
+            ctx.fillStyle = bodyGrad;
+            ctx.beginPath();
+            ctx.ellipse(2, -16, 16, 13, -0.15, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Cream chest patch
+            ctx.fillStyle = '#fef3c7';
+            ctx.beginPath();
+            ctx.ellipse(-9, -16, 7, 10, 0.1, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Front legs & paws
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.roundRect(-12, -13, 6.5, 14, 3);
+            ctx.roundRect(-3, -13, 6.5, 14, 3);
+            ctx.fill();
+
+            ctx.fillStyle = '#fef3c7';
+            ctx.beginPath();
+            ctx.ellipse(-9, 1, 4.2, 2.5, 0, 0, Math.PI * 2);
+            ctx.ellipse(0, 1, 4.2, 2.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Red collar & golden tag
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(-6, -27, 10, 0.35, Math.PI - 0.35);
+            ctx.stroke();
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath();
+            ctx.arc(-11, -21, 2.6, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Head
+            const headGrad = ctx.createRadialGradient(-10, -40, 3, -7, -36, 15);
+            headGrad.addColorStop(0, '#fde68a');
+            headGrad.addColorStop(0.5, '#fbbf24');
+            headGrad.addColorStop(1, '#d97706');
+            ctx.fillStyle = headGrad;
+            ctx.beginPath();
+            ctx.arc(-7, -36, 13.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Floppy ears
+            ctx.fillStyle = '#b45309';
+            ctx.beginPath();
+            ctx.ellipse(-19, -35, 4.5, 9, 0.25, 0, Math.PI * 2);
+            ctx.ellipse(4, -35, 4.5, 9, -0.25, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Snout
+            ctx.fillStyle = '#fef3c7';
+            ctx.beginPath();
+            ctx.ellipse(-11, -32, 7.5, 5.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Happy pink tongue when jumping
+            if (dogBounce > 0) {
+                ctx.fillStyle = '#fb7185';
+                ctx.beginPath();
+                ctx.roundRect(-13, -29, 4.5, 6, 2.2);
+                ctx.fill();
+            }
+
+            // Nose
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.ellipse(-13, -34, 3.2, 2.2, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Bright eyes with shine
+            ctx.beginPath();
+            ctx.arc(-13.5, -39.5, 2.2, 0, Math.PI * 2);
+            ctx.arc(-4.5, -39.5, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(-14.2, -40.2, 0.8, 0, Math.PI * 2);
+            ctx.arc(-5.2, -40.2, 0.8, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function drawRealisticMoon(moonX, moonY) {
+            ctx.save();
+
+            // Multi-layered Atmospheric Night Halo
+            const outerHalo = ctx.createRadialGradient(moonX, moonY, 22, moonX, moonY, 130);
+            outerHalo.addColorStop(0, 'rgba(224, 242, 254, 0.35)');
+            outerHalo.addColorStop(0.35, 'rgba(186, 230, 253, 0.14)');
+            outerHalo.addColorStop(0.7, 'rgba(125, 211, 252, 0.04)');
+            outerHalo.addColorStop(1, 'rgba(125, 211, 252, 0)');
+            ctx.fillStyle = outerHalo;
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, 130, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Clip inside Moon Sphere for Realistic Lunar Surface
+            const r = 30;
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, r, 0, Math.PI * 2);
+            ctx.clip();
+
+            // Base 3D Spherical Lunar Illumination Gradient
+            const baseGrad = ctx.createRadialGradient(moonX - 10, moonY - 10, 4, moonX, moonY, r * 1.15);
+            baseGrad.addColorStop(0, '#ffffff');
+            baseGrad.addColorStop(0.55, '#f1f5f9');
+            baseGrad.addColorStop(0.85, '#cbd5e1');
+            baseGrad.addColorStop(1, '#64748b');
+            ctx.fillStyle = baseGrad;
+            ctx.fillRect(moonX - r, moonY - r, r * 2, r * 2);
+
+            // Lunar Maria (Dark Basaltic Plains)
+            const maria = [
+                { dx: -8, dy: -6, rx: 9, ry: 6, rot: -0.3, alpha: 0.16 },
+                { dx: 6, dy: -9, rx: 7, ry: 5, rot: 0.4, alpha: 0.14 },
+                { dx: -11, dy: 7, rx: 8, ry: 6, rot: 0.2, alpha: 0.13 },
+                { dx: 8, dy: 8, rx: 6, ry: 5, rot: -0.2, alpha: 0.12 },
+                { dx: 0, dy: 0, rx: 5, ry: 4, rot: 0.1, alpha: 0.11 }
+            ];
+            maria.forEach(m => {
+                ctx.save();
+                ctx.translate(moonX + m.dx, moonY + m.dy);
+                ctx.rotate(m.rot);
+                ctx.fillStyle = `rgba(71, 85, 105, ${m.alpha})`;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, m.rx, m.ry, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            // Detailed Impact Craters with Rim Highlight & Inner Shadow
+            const craters = [
+                { dx: -9, dy: -11, cr: 4.2 },
+                { dx: 11, dy: -5, cr: 3.4 },
+                { dx: -4, dy: 12, cr: 5.0 },
+                { dx: 12, dy: 10, cr: 2.8 },
+                { dx: 2, dy: -3, cr: 2.5 },
+                { dx: -15, dy: 2, cr: 3.1 },
+                { dx: 5, dy: -16, cr: 2.2 }
+            ];
+            craters.forEach(c => {
+                const cx = moonX + c.dx;
+                const cy = moonY + c.dy;
+
+                // Subtle Bright Rim
+                ctx.beginPath();
+                ctx.arc(cx + 0.6, cy + 0.6, c.cr, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+                ctx.fill();
+
+                // Shaded Crater Basin
+                const cGrad = ctx.createRadialGradient(cx + c.cr * 0.3, cy + c.cr * 0.3, 0.3, cx, cy, c.cr);
+                cGrad.addColorStop(0, 'rgba(148, 163, 184, 0.25)');
+                cGrad.addColorStop(1, 'rgba(51, 65, 85, 0.38)');
+                ctx.beginPath();
+                ctx.arc(cx, cy, c.cr, 0, Math.PI * 2);
+                ctx.fillStyle = cGrad;
+                ctx.fill();
+            });
+
+            // Subtle Limb Shadow on Bottom-Right Edge for Sphere Depth
+            const limbShadow = ctx.createRadialGradient(moonX - 8, moonY - 8, r * 0.55, moonX, moonY, r);
+            limbShadow.addColorStop(0, 'rgba(15, 23, 42, 0)');
+            limbShadow.addColorStop(1, 'rgba(15, 23, 42, 0.35)');
+            ctx.fillStyle = limbShadow;
+            ctx.fillRect(moonX - r, moonY - r, r * 2, r * 2);
+
+            ctx.restore();
+        }
+
+        function drawCloud(c) {
+            ctx.save();
+            ctx.translate(c.x, c.y);
+            ctx.scale(c.scale, c.scale);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.beginPath();
+            ctx.arc(0, 0, 24, 0, Math.PI * 2);
+            ctx.arc(22, -6, 28, 0, Math.PI * 2);
+            ctx.arc(46, 0, 22, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        // Main Animation Loop
+        function animate() {
+            angle += 0.02;
+            const isDark = htmlEl.classList.contains('dark');
+            ctx.clearRect(0, 0, width, height);
+
+            const groundY = height - 34;
+
+            if (isDark) {
+                // Realistic Detailed Moon with Craters & Soft Atmospheric Glow
+                drawRealisticMoon(width - 110, 95);
+
+                // Snow Ground Layer
+                const snowGround = ctx.createLinearGradient(0, groundY - 12, 0, height);
+                snowGround.addColorStop(0, '#e2e8f0');
+                snowGround.addColorStop(1, '#94a3b8');
+                ctx.fillStyle = snowGround;
+                ctx.beginPath();
+                ctx.moveTo(0, groundY);
+                ctx.quadraticCurveTo(width * 0.25, groundY - 10, width * 0.5, groundY);
+                ctx.quadraticCurveTo(width * 0.75, groundY + 8, width, groundY - 4);
+                ctx.lineTo(width, height);
+                ctx.lineTo(0, height);
+                ctx.closePath();
+                ctx.fill();
+
+                // Trees & Snowman
+                drawPineTree(width * 0.12, groundY + 2, 1.05, true);
+                drawPineTree(width * 0.33, groundY + 2, 0.9, true);
+                drawPineTree(width * 0.48, groundY + 2, 0.82, true);
+                drawPineTree(width * 0.61, groundY + 2, 0.96, true);
+                drawPineTree(width * 0.74, groundY + 2, 1.15, true);
+                drawPineTree(width * 0.83, groundY + 2, 0.85, true);
+                drawSnowman(width * 0.91, groundY + 4);
+
+                // Falling Snowflakes
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+                snowflakes.forEach(s => {
+                    s.y += s.speed;
+                    s.x += Math.sin(angle + s.d) * 0.45;
+                    if (s.y > height) {
+                        s.y = -5;
+                        s.x = Math.random() * width;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            } else {
+                // Warm Sun with Glow
+                const sunX = width - 110;
+                const sunY = 95;
+                const sunGlow = ctx.createRadialGradient(sunX, sunY, 12, sunX, sunY, 100);
+                sunGlow.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
+                sunGlow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+                ctx.fillStyle = sunGlow;
+                ctx.beginPath();
+                ctx.arc(sunX, sunY, 100, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#facc15';
+                ctx.beginPath();
+                ctx.arc(sunX, sunY, 28, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Drifting Clouds
+                clouds.forEach(c => {
+                    c.x += c.speed;
+                    if (c.x > width + 80) c.x = -80;
+                    drawCloud(c);
+                });
+
+                // Lush Green Grass Ground
+                const grassGround = ctx.createLinearGradient(0, groundY - 10, 0, height);
+                grassGround.addColorStop(0, '#4ade80');
+                grassGround.addColorStop(1, '#16a34a');
+                ctx.fillStyle = grassGround;
+                ctx.beginPath();
+                ctx.moveTo(0, groundY);
+                ctx.quadraticCurveTo(width * 0.3, groundY - 8, width * 0.6, groundY + 2);
+                ctx.quadraticCurveTo(width * 0.85, groundY - 6, width, groundY);
+                ctx.lineTo(width, height);
+                ctx.lineTo(0, height);
+                ctx.closePath();
+                ctx.fill();
+
+                // Summer Trees & Cute Dog
+                drawPineTree(width * 0.12, groundY + 2, 1.05, false);
+                drawPineTree(width * 0.33, groundY + 2, 0.9, false);
+                drawPineTree(width * 0.48, groundY + 2, 0.82, false);
+                drawPineTree(width * 0.61, groundY + 2, 0.96, false);
+                drawPineTree(width * 0.74, groundY + 2, 1.15, false);
+                drawPineTree(width * 0.83, groundY + 2, 0.85, false);
+                drawCuteDog(width * 0.91, groundY + 4);
+
+                // Floating Leaves
+                leaves.forEach(l => {
+                    l.y += l.speedY;
+                    l.x += Math.sin(angle * 1.5 + l.sway) * 0.7;
+                    if (l.y > height) {
+                        l.y = -10;
+                        l.x = Math.random() * width;
+                    }
+                    ctx.save();
+                    ctx.translate(l.x, l.y);
+                    ctx.rotate(Math.sin(angle + l.sway));
+                    ctx.fillStyle = l.color;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, l.size, l.size * 0.5, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                // Butterflies
+                butterflies.forEach(b => {
+                    b.x += b.vx;
+                    b.y += b.vy + Math.sin(angle * 3 + b.wingPhase) * 0.4;
+                    if (b.x < 20 || b.x > width - 20) b.vx *= -1;
+                    if (b.y < height * 0.3 || b.y > groundY - 25) b.vy *= -1;
+
+                    const wingSpan = Math.abs(Math.sin(angle * 10 + b.wingPhase)) * 7 + 2;
+                    ctx.save();
+                    ctx.translate(b.x, b.y);
+                    ctx.fillStyle = b.color;
+                    ctx.beginPath();
+                    ctx.ellipse(-wingSpan / 2, 0, wingSpan, 4, -0.3, 0, Math.PI * 2);
+                    ctx.ellipse(wingSpan / 2, 0, wingSpan, 4, 0.3, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+            }
+
+            // Update & Render Regular Fireworks
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                const fw = fireworks[i];
+                fw.trail.push({ x: fw.x, y: fw.y });
+                if (fw.trail.length > 6) fw.trail.shift();
+
+                fw.x += fw.vx;
+                fw.y += fw.vy;
+                fw.vx *= 0.96;
+                fw.vy = fw.vy * 0.96 + 0.035;
+                fw.alpha -= fw.decay;
+
+                if (fw.alpha <= 0) {
+                    fireworks.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, fw.alpha);
+                ctx.beginPath();
+                ctx.arc(fw.x, fw.y, fw.radius, 0, Math.PI * 2);
+                ctx.fillStyle = fw.color;
+                ctx.shadowColor = fw.color;
+                ctx.shadowBlur = 12;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Update & Render "DOĞUŞ ÜNİVERSİTESİ" Text Fireworks
+            for (let i = textFireworks.length - 1; i >= 0; i--) {
+                const tf = textFireworks[i];
+                tf.life++;
+                tf.x += (tf.targetX - tf.x) * 0.08;
+                tf.y += (tf.targetY - tf.y) * 0.08;
+
+                // Gentle sparkling shimmer & slow drift down at end of life
+                if (tf.life > tf.maxLife * 0.84) {
+                    tf.targetY += 0.25;
+                    tf.alpha -= 0.012;
+                }
+
+                if (tf.alpha <= 0 || tf.life >= tf.maxLife) {
+                    textFireworks.splice(i, 1);
+                    continue;
+                }
+
+                const twinkle = 0.65 + 0.35 * Math.sin(tf.life * 0.25 + tf.twinkleOffset);
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, tf.alpha * twinkle);
+                ctx.beginPath();
+                ctx.arc(tf.x, tf.y, tf.radius, 0, Math.PI * 2);
+                ctx.fillStyle = tf.color;
+                ctx.shadowColor = tf.color;
+                ctx.shadowBlur = 10;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Update & Render Confetti
+            for (let i = confetti.length - 1; i >= 0; i--) {
+                const c = confetti[i];
+                c.wobble += 0.08;
+                c.x += c.vx + Math.sin(c.wobble) * 0.9;
+                c.y += c.vy;
+                c.vx *= 0.985;
+                c.vy = Math.min(c.vy + 0.05, 1.85);
+                c.rotation += c.rotSpeed;
+
+                if (c.y > height - 20) {
+                    c.alpha -= 0.025;
+                }
+
+                if (c.alpha <= 0 || c.y > height + 20) {
+                    confetti.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, c.alpha);
+                ctx.translate(c.x, c.y);
+                ctx.rotate(c.rotation);
+                ctx.scale(1, Math.cos(c.wobble));
+                ctx.fillStyle = c.color;
+                ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.onload = function () {
+            animate();
+        };
+    </script>
+</body>
+</html>
